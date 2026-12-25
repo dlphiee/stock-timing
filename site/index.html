@@ -626,11 +626,14 @@ function drawBig(s, ch, a, b){
       else pill(x(i), Math.max(top + 14, y(ch.h[i]) - 20), '매도', '#d9822b'); });
   }
   // 오른쪽 태그 (기준선 + 현재가)
-  const tag = (v, text, col, fg = '#fff') => { const yy = y(v); if (yy < top - 2 || yy > bot + 2) return;
-    g.fillStyle = col; g.fillRect(W - padR + 2, yy - 14, padR - 4, 28);
-    g.fillStyle = fg; g.font = `800 14px ${F}`; g.fillText(text, W - padR + 8, yy + 1); };
-  lvs.forEach(([v, col, t]) => tag(v, `${t} ${short(v, s.currency)}`, col));
-  tag(ch.c[b - 1], short(ch.c[b - 1], s.currency), '#111');
+  const tags = lvs.map(([v, col, t]) => ({v, col, text: `${t} ${short(v, s.currency)}`}))
+    .concat([{v: ch.c[b - 1], col: '#111', text: short(ch.c[b - 1], s.currency)}])
+    .map(t => ({...t, y: y(t.v)})).filter(t => t.y > top - 2 && t.y < bot + 2).sort((p, q) => p.y - q.y);
+  for (let k = 1; k < tags.length; k++) if (tags[k].y - tags[k - 1].y < 30) tags[k].y = tags[k - 1].y + 30;
+  for (let k = tags.length - 1; k >= 0; k--){ // 아래로 넘치면 위로 밀기
+    const lim = k === tags.length - 1 ? bot + 14 : tags[k + 1].y - 30; if (tags[k].y > lim) tags[k].y = lim; }
+  tags.forEach(t => { g.fillStyle = t.col; g.fillRect(W - padR + 2, t.y - 14, padR - 4, 28);
+    g.fillStyle = '#fff'; g.font = `800 14px ${F}`; g.fillText(t.text, W - padR + 8, t.y + 1); });
   // 날짜축
   g.fillStyle = '#4b5470'; g.font = `14px ${F}`;
   [[0, 'start'], [.5, 'center'], [1, 'end']].forEach(([f, al]) => { const i = Math.min(b - 1, a + Math.round(f * (b - a - 1)));
