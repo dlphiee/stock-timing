@@ -1,0 +1,14 @@
+[
+  {"symbol": "005930.KS", "name": "삼성전자", "market": "KR"},
+  {"symbol": "000660.KS", "name": "SK하이닉스", "market": "KR"},
+  {"symbol": "229200.KS", "name": "KODEX 코스닥150", "market": "KR"},
+  {"symbol": "035420.KS", "name": "NAVER", "market": "KR"},
+  {"symbol": "005380.KS", "name": "현대차", "market": "KR"},
+  {"symbol": "GOOGL", "name": "알파벳 A", "market": "US"},
+  {"symbol": "NVDA", "name": "엔비디아", "market": "US"},
+  {"symbol": "AAPL", "name": "애플", "market": "US"},
+  {"symbol": "MSFT", "name": "마이크로소프트", "market": "US"},
+  {"symbol": "TSLA", "name": "테슬라", "market": "US"},
+  {"symbol": "AMZN", "name": "아마존", "market": "US"},
+  {"symbol": "QQQ", "name": "나스닥100 QQQ", "market": "US"}
+]
