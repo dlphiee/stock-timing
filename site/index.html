@@ -10,14 +10,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-:root{color-scheme:dark;--bg:#0b1433;--panel:#121d45;--panel2:#18255a;--line:#263572;--ink:#eef1ff;--dim:#9aa6d6;--up:#ff5a3c;--down:#6f8cff;--c1:#3b4fd8;--c2:#4fc1c6;--c3:#f7e463;--c4:#e8452c;--good:#4fc1c6;--bad:#ff6b4a;--mid:#f7e463;
+:root{color-scheme:light;--bg:#ffffff;--panel:#f4f6fa;--panel2:#e9edf5;--line:#e1e6ef;--ink:#0b1433;--dim:#6b7493;--up:#e8452c;--down:#3b5bdb;--c1:#3b4fd8;--c2:#4fc1c6;--c3:#f7e463;--c4:#e8452c;--good:#0e8f95;--bad:#e8452c;--mid:#d9a400;--warn:#b7791f;
 --hd:"Red Hat Display","Pretendard Variable",Pretendard,system-ui,sans-serif;--tx:"Red Hat Text","Pretendard Variable",Pretendard,system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--tx);overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:var(--hd);font-weight:800;line-height:1.05;margin:0}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
-:focus-visible{outline:2px solid var(--c3);outline-offset:2px}
+:focus-visible{outline:2px solid var(--c1);outline-offset:2px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
 .num{font-family:var(--hd);font-variant-numeric:tabular-nums}
 .up{color:var(--up)}.down{color:var(--down)}.dim{color:var(--dim)}
@@ -33,15 +33,12 @@ header{padding:22px 0 10px}
 .top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .top h1{font-size:clamp(32px,5vw,48px);letter-spacing:-.02em}
 .top p{margin:6px 0 0;color:var(--dim);font-size:14px}
-.refresh{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14px}
-.refresh button,.seg button{height:44px;padding:0 14px;border-radius:12px;background:var(--panel)}
-.refresh button[aria-pressed=true]{background:var(--c3);color:#0b1433;font-weight:700}
-#stamp{color:var(--dim);padding-left:4px}
+.seg button{height:44px;padding:0 14px;border-radius:12px;background:var(--panel)}
 .find{margin-top:16px;display:flex;gap:8px}
 .find input{flex:1;height:48px;border-radius:14px;border:1px solid var(--line);background:var(--panel);padding:0 16px;font-size:16px}
 .chips{display:flex;gap:8px;padding:12px 0 4px}
 .chip{flex:none;display:flex;align-items:center;gap:6px;height:40px;padding:0 6px 0 14px;border-radius:999px;background:var(--panel);font-size:14px;font-weight:500;white-space:nowrap}
-.chip[aria-current=true]{background:var(--ink);color:#0b1433}
+.chip[aria-current=true]{background:var(--ink);color:#fff}
 .chip .x{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;opacity:.55}
 .chip .x:hover{opacity:1;background:rgba(128,128,128,.25)}
 .chip .star{color:var(--c3)}
@@ -49,20 +46,13 @@ header{padding:22px 0 10px}
 nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0}
 .tabrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:var(--panel);border-radius:16px;padding:5px}
 .tabrow a{height:44px;display:grid;place-items:center;border-radius:12px;color:var(--dim);text-decoration:none;font-weight:700;font-size:15px}
-.tabrow a[aria-current=page]{background:var(--ink);color:#0b1433}
+.tabrow a[aria-current=page]{background:var(--ink);color:#fff}
 </style>
 <header class="wrap">
   <div class="top">
     <div>
       <h1>매매 타이밍</h1>
       <p>국장·미장 12종 · 매수·매도 4조건 · 가격 안전장치 · 매크로 방어 · 공포탐욕 · 4관점 스코어</p>
-    </div>
-    <div class="refresh" role="group" aria-label="자동 새로고침">
-      <button id="reload" type="button">↻ 새로고침</button>
-      <button type="button" data-auto="0" aria-pressed="true">끔</button>
-      <button type="button" data-auto="60">1분</button>
-      <button type="button" data-auto="300">5분</button>
-      <span id="stamp">불러오는 중…</span>
     </div>
   </div>
   <div class="find">
@@ -94,18 +84,18 @@ nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0}
 .dial b{font:800 44px/1 var(--hd)}.dial small{display:block;color:var(--dim);font-size:13px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
 .tag{font-size:13px;padding:5px 10px;border-radius:8px;background:var(--panel2)}
-.tag.bad{background:rgba(255,107,74,.18);color:#ffb3a3}.tag.good{background:rgba(79,193,198,.18);color:#9ce7ea}
+.tag.bad{background:#fdece7;color:#c2410c}.tag.good{background:#e1f5f5;color:#0e7c82}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 @media(max-width:520px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tile{background:var(--panel2);border-radius:14px;padding:12px}
 .tile span{display:block;font-size:13px;color:var(--dim)}.tile b{font:800 22px/1.2 var(--hd);display:block;margin:4px 0 2px}.tile small{font-size:13px;color:var(--dim)}
-.note{margin-top:12px;padding:12px 14px;border-radius:14px;background:rgba(247,228,99,.1);font-size:14px}
-.note strong{color:var(--c3)}
+.note{margin-top:12px;padding:12px 14px;border-radius:14px;background:#fff6db;font-size:14px}
+.note strong{color:var(--warn)}
 .quote{display:flex;flex-direction:column;gap:10px}
 .qhead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .qhead h3{font-size:26px}.qhead small{color:var(--dim);font-size:13px;display:block;margin-top:4px}
 .fav{height:40px;padding:0 14px;border-radius:12px;background:var(--panel2);font-size:14px;white-space:nowrap}
-.fav[aria-pressed=true]{background:var(--c3);color:#0b1433;font-weight:700}
+.fav[aria-pressed=true]{background:#fff1c2;color:#8a5a00;font-weight:700}
 .price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .price b{font:800 clamp(36px,6vw,48px)/1 var(--hd);letter-spacing:-.02em}
 .ohlc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;font-size:13px;color:var(--dim)}
@@ -120,14 +110,14 @@ nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0}
 .rung:first-child{border-top:0}
 .rung span{font-size:13px;color:var(--dim)}.rung b{font:800 20px var(--hd)}.rung small{font-size:13px;color:var(--dim);text-align:right}
 .rung i{height:8px;border-radius:4px;display:block}
-.rung.now{background:rgba(238,241,255,.06);border-radius:10px;padding-inline:8px;border-top-color:transparent}
+.rung.now{background:rgba(11,20,51,.05);border-radius:10px;padding-inline:8px;border-top-color:transparent}
 .cond h3{font-size:15px;margin:4px 0 8px;font-family:var(--tx);font-weight:700}
 .gauge{margin-bottom:12px}
 .gauge .lab{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px}
 .gauge .lab b{font-family:var(--hd)}
 .bar{position:relative;height:12px;border-radius:6px;background:linear-gradient(90deg,var(--c1),var(--c2) 35%,var(--c3) 65%,var(--c4))}
-.bar .zone{position:absolute;top:0;bottom:0;background:rgba(11,20,51,.55)}
-.bar .pin{position:absolute;top:-4px;width:4px;height:20px;border-radius:2px;background:#fff;box-shadow:0 0 0 2px var(--bg);transform:translateX(-2px)}
+.bar .zone{position:absolute;top:0;bottom:0;background:rgba(255,255,255,.62)}
+.bar .pin{position:absolute;top:-4px;width:4px;height:20px;border-radius:2px;background:#0b1433;box-shadow:0 0 0 2px #fff;transform:translateX(-2px)}
 .hits{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 2px}
 .hits span{font-size:13px;padding:4px 10px;border-radius:8px;background:var(--panel2);color:var(--dim)}
 .hits span.on{background:var(--c3);color:#0b1433;font-weight:700}
@@ -172,10 +162,10 @@ nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0}
 .seg{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
 .seg .k{color:var(--dim);margin-right:4px}
 .seg button{height:40px;padding:0 12px}
-.seg button[aria-pressed=true]{background:var(--ink);color:#0b1433;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff;font-weight:700}
 .chartbox{position:relative;background:var(--panel);border-radius:18px;padding:10px}
 #big{width:100%;height:min(62vh,520px);display:block;touch-action:pan-y;cursor:crosshair}
-#tip{position:absolute;pointer-events:none;background:rgba(11,20,51,.94);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;line-height:1.5;display:none;white-space:nowrap}
+#tip{position:absolute;pointer-events:none;background:rgba(255,255,255,.97);box-shadow:0 6px 20px rgba(11,20,51,.12);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;line-height:1.5;display:none;white-space:nowrap}
 .nav2{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--dim)}
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;margin-top:8px;color:var(--dim)}
 .legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
@@ -194,7 +184,7 @@ nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0}
     <div class="seg"><button id="past">◀ 과거</button><button id="recent">최근 ▶</button><button id="zin" aria-label="확대">＋</button><button id="zout" aria-label="축소">－</button></div>
     <span id="range-lab"></span>
   </div>
-  <div class="legend"><span><i style="background:#f7e463"></i>MA5</span><span><i style="background:#4fc1c6"></i>MA20</span><span><i style="background:#b18cff"></i>MA60</span><span><i style="background:#eef1ff"></i>MA100</span><span><i style="background:var(--up)"></i>상승</span><span><i style="background:var(--down)"></i>하락</span><span>드래그로 이동 · 휠로 확대</span></div>
+  <div class="legend"><span><i style="background:#e0a800"></i>MA5</span><span><i style="background:#4fc1c6"></i>MA20</span><span><i style="background:#b18cff"></i>MA60</span><span><i style="background:#0b1433"></i>MA100</span><span><i style="background:var(--up)"></i>상승</span><span><i style="background:var(--down)"></i>하락</span><span>드래그로 이동 · 휠로 확대</span></div>
   <div class="card" style="margin-top:14px">
     <div class="sec-h"><h2>최근 타점 신호</h2><span>일봉 · 4조건 중 3개 이상 처음 충족한 날</span></div>
     <div class="sig" id="sig"></div>
@@ -222,7 +212,7 @@ nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0}
 .steps p{margin:0 0 12px;font-size:13px;color:var(--dim)}
 .mkts{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:14px}
 .mkts button{height:38px;padding:0 12px;border-radius:10px;background:var(--panel2);font-size:14px}
-.mkts button[aria-pressed=true]{background:var(--ink);color:#0b1433;font-weight:700}
+.mkts button[aria-pressed=true]{background:var(--ink);color:#fff;font-weight:700}
 .fg{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
 .fg svg{width:150px;height:90px}
 .fg b{font:800 48px/1 var(--hd)}
@@ -271,9 +261,9 @@ nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0}
 .plays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
 @media(max-width:860px){.plays{grid-template-columns:minmax(0,1fr)}}
 .play{background:var(--panel);border-radius:18px;padding:18px;border:2px solid transparent}
-.play.best{border-color:var(--c3)}
+.play.best{border-color:#e0a800;background:#fffbea}
 .play h3{font-size:22px;display:flex;justify-content:space-between;gap:8px}
-.play h3 small{font:700 13px var(--tx);color:var(--c3)}
+.play h3 small{font:700 13px var(--tx);color:var(--warn)}
 .play dl{display:grid;grid-template-columns:44px minmax(0,1fr);gap:6px 10px;margin:12px 0 0;font-size:14px}
 .play dt{color:var(--dim)}.play dd{margin:0}
 </style>
@@ -289,7 +279,7 @@ nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0}
 </main>
 
 <style>
-footer{border-top:1px solid var(--line);margin-top:10px;padding:20px 0 40px;font-size:13px;color:var(--dim)}
+footer{border-top:1px solid var(--line);margin-top:10px;padding:20px 0 120px;font-size:13px;color:var(--dim)}
 footer p{margin:0 0 8px;max-width:820px}
 footer details{margin-top:8px}footer summary{cursor:pointer;color:var(--ink)}
 footer ul{padding-left:18px;margin:8px 0}
@@ -309,6 +299,22 @@ footer ul{padding-left:18px;margin:8px 0}
   </details>
 </footer>
 
+<style>
+.dock{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:8px 20px 8px 8px;box-shadow:0 10px 34px rgba(11,20,51,.16),0 0 0 1px rgba(11,20,51,.04);white-space:nowrap}
+#reload{height:48px;padding:0 22px;border-radius:999px;background:#111;color:#fff;font-weight:800;font-size:16px}
+.dock [data-auto]{height:44px;min-width:58px;padding:0 14px;border-radius:999px;background:#f0f2f6;color:#6b7493;font-weight:700}
+.dock [data-auto][aria-pressed=true]{background:#fdf0e3;color:#d9822b}
+#stamp{color:#6b7493;font:500 16px var(--hd);font-variant-numeric:tabular-nums;padding-left:4px}
+@media(max-width:430px){.dock{gap:5px;padding-right:12px}#reload{height:44px;padding:0 14px;font-size:15px}.dock [data-auto]{min-width:44px;padding:0 10px}#stamp{font-size:13px}}
+</style>
+<div class="dock" role="group" aria-label="새로고침">
+  <button id="reload" type="button">↻ 새로고침</button>
+  <button type="button" data-auto="0" aria-pressed="true">끔</button>
+  <button type="button" data-auto="15">15초</button>
+  <button type="button" data-auto="30">30초</button>
+  <span id="stamp">--:--</span>
+</div>
+
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -327,6 +333,8 @@ function scaleColor(p){ // 0..100 → 파랑·청록·노랑·빨강
   const a = SCALE[i].match(/\w\w/g).map(h => parseInt(h,16)), b = SCALE[i+1].match(/\w\w/g).map(h => parseInt(h,16));
   return `rgb(${a.map((x,k) => Math.round(x + (b[k]-x)*t)).join(',')})`;
 }
+const SCALE_T = ['#2f43c9','#0e8f95','#b7791f','#d23a1f'];
+function scaleText(p){ p = Math.max(0, Math.min(100, p)); return SCALE_T[Math.min(3, Math.floor(p / 25.01))]; }
 const cur = () => S.snap?.stocks[S.sym];
 function money(x, ccy){
   if (x == null) return '–';
@@ -340,17 +348,17 @@ const arrow = x => x > 0 ? '▲' : x < 0 ? '▼' : '–';
 
 /* ---------- 데이터 ---------- */
 async function load(){
-  $('stamp').textContent = '불러오는 중…';
+  $('reload').style.opacity = .6;
   try{
     const res = await fetch('data/snapshot.json?t=' + Date.now(), {cache:'no-store'});
     if (!res.ok) throw new Error(res.status);
-    S.snap = await res.json();
+    S.snap = await res.json(); $('reload').style.opacity = 1;
     if (!S.snap.stocks[S.sym]) S.sym = visible()[0]?.symbol || S.snap.watchlist[0].symbol;
-    $('stamp').textContent = '갱신 ' + S.snap.updated_at.slice(5);
+    $('stamp').textContent = S.snap.updated_at.slice(5);
     $('symlist').innerHTML = S.snap.watchlist.map(w => `<option value="${esc(w.name)}">${esc(w.symbol)}</option>`).join('');
     render();
   }catch(e){
-    $('stamp').textContent = '데이터를 불러오지 못했어요';
+    $('reload').style.opacity = 1; $('stamp').textContent = '불러오기 실패';
     $('s-verdict').textContent = '스냅샷이 아직 없어요';
     $('s-caution').textContent = 'GitHub Actions의 첫 실행이 끝나면 표시됩니다.';
   }
@@ -408,9 +416,9 @@ function renderSummary(){
   const ccy = s.currency;
   $('s-who').textContent = '3초 판단 · ' + s.name;
   $('s-verdict').textContent = v.label;
-  $('s-verdict').style.color = v.tone === 'buy' ? 'var(--up)' : v.tone === 'sell' ? 'var(--down)' : 'var(--c3)';
+  $('s-verdict').style.color = v.tone === 'buy' ? 'var(--up)' : v.tone === 'sell' ? 'var(--down)' : 'var(--warn)';
   $('s-caution').textContent = v.caution;
-  $('s-score').textContent = v.score; $('s-score').style.color = scaleColor(v.score);
+  $('s-score').textContent = v.score; $('s-score').style.color = scaleText(v.score);
   $('s-score-lab').textContent = '/100 · ' + (v.score >= 65 ? '매수 우위' : v.score < 38 ? '매도 우위' : '매수·매도 팽팽');
   const tags = [
     [`거시 경고 ${d.escape_stage ?? '–'}/4`, d.escape_stage >= 2 ? 'bad' : 'good'],
@@ -423,7 +431,7 @@ function renderSummary(){
   const tiles = [
     ['1차 진입가', money(L.entry1, ccy), '현재 대비 ' + dist(L.entry1), 'var(--good)'],
     ['손절가', money(L.stop, ccy), '현재 대비 ' + dist(L.stop), 'var(--bad)'],
-    ['1차 목표가', money(L.target1, ccy), '손익비 1:' + (L.rr_plan ?? '–'), 'var(--c3)'],
+    ['1차 목표가', money(L.target1, ccy), '손익비 1:' + (L.rr_plan ?? '–'), 'var(--warn)'],
     ['권장 비중', '≤' + L.weight + '%', '계좌 1% 위험 · ATR ' + L.atr_pct + '%', 'var(--ink)']
   ];
   $('s-tiles').innerHTML = tiles.map(([a,b,c,col]) => `<div class="tile"><span>${a}</span><b style="color:${col}">${esc(b)}</b><small>${esc(c)}</small></div>`).join('');
@@ -447,7 +455,7 @@ function renderSummary(){
   const rungs = [
     ['상단 돌파 · 홀딩', L.breakout, '현재 대비 ' + dist(L.breakout), 'var(--c4)'],
     ['1차 분할 익절', L.target1, '1차 진입 대비 ' + pct((L.target1 / L.entry1 - 1) * 100), 'var(--c3)'],
-    ['현재가', q.price, q.date, '#fff', true],
+    ['현재가', q.price, q.date, '#0b1433', true],
     ['깨지면 안 되는 지지', L.entry1, '2차 바닥 ' + money(L.floor2, ccy), 'var(--c2)'],
     ['최종 손절', L.stop, '현재 대비 ' + dist(L.stop), 'var(--c1)']
   ].sort((a,b) => b[1] - a[1]);
@@ -488,15 +496,15 @@ function drawMini(){
   const lv = [L.breakout, L.target1, L.entry1, L.stop];
   const hi = Math.max(...c, ...lv), lo = Math.min(...c, ...lv), pad = 12;
   const y = v => pad + (hi - v) / (hi - lo || 1) * (H - pad * 2), x = i => 8 + i / (n - 1) * (W - 70);
-  [[L.target1, '#f7e463', '목표'], [L.entry1, '#4fc1c6', '진입'], [L.stop, '#6f8cff', '손절']].forEach(([v, col, t]) => {
+  [[L.target1, '#c28a00', '목표'], [L.entry1, '#0e8f95', '진입'], [L.stop, '#3b5bdb', '손절']].forEach(([v, col, t]) => {
     g.strokeStyle = col; g.globalAlpha = .7; g.setLineDash([4, 4]); g.beginPath(); g.moveTo(8, y(v)); g.lineTo(W - 62, y(v)); g.stroke();
     g.setLineDash([]); g.globalAlpha = 1; g.fillStyle = col; g.font = '600 12px Red Hat Text, Pretendard, sans-serif'; g.fillText(t, W - 56, y(v) + 4);
   });
   const grad = g.createLinearGradient(0, 0, 0, H); grad.addColorStop(0, 'rgba(79,193,198,.35)'); grad.addColorStop(1, 'rgba(79,193,198,0)');
   g.beginPath(); c.forEach((v, i) => i ? g.lineTo(x(i), y(v)) : g.moveTo(x(i), y(v)));
-  g.lineWidth = 2; g.strokeStyle = '#eef1ff'; g.stroke();
+  g.lineWidth = 2; g.strokeStyle = '#0b1433'; g.stroke();
   g.lineTo(x(n - 1), H); g.lineTo(x(0), H); g.closePath(); g.fillStyle = grad; g.fill();
-  g.fillStyle = '#fff'; g.beginPath(); g.arc(x(n - 1), y(c[n - 1]), 4, 0, 7); g.fill();
+  g.fillStyle = '#0b1433'; g.beginPath(); g.arc(x(n - 1), y(c[n - 1]), 4, 0, 7); g.fill();
 }
 
 /* ---------- 큰 차트 ---------- */
@@ -560,8 +568,8 @@ function drawBig(s, ch, a, b){
   g.font = '12px Red Hat Text, Pretendard, sans-serif'; g.textBaseline = 'middle';
   for (let k = 0; k <= 4; k++){
     const v = lg ? Math.exp(L0 + (H0 - L0) * k / 4) : lo + (hi - lo) * k / 4, yy = y(v);
-    g.strokeStyle = 'rgba(154,166,214,.12)'; g.beginPath(); g.moveTo(padL, yy); g.lineTo(W - padR, yy); g.stroke();
-    g.fillStyle = '#9aa6d6'; g.fillText(short(v, s.currency), W - padR + 6, yy);
+    g.strokeStyle = 'rgba(11,20,51,.08)'; g.beginPath(); g.moveTo(padL, yy); g.lineTo(W - padR, yy); g.stroke();
+    g.fillStyle = '#6b7493'; g.fillText(short(v, s.currency), W - padR + 6, yy);
   }
   // 볼린저 밴드
   if (S.show.bb){
@@ -573,14 +581,14 @@ function drawBig(s, ch, a, b){
   // 캔들
   const bw = Math.max(1, Math.min(12, cw * .66));
   idx.forEach(i => {
-    const o = ch.o[i], c = ch.c[i], col = c >= o ? '#ff5a3c' : '#6f8cff';
+    const o = ch.o[i], c = ch.c[i], col = c >= o ? '#e8452c' : '#3b5bdb';
     g.strokeStyle = col; g.fillStyle = col; g.lineWidth = 1;
     g.beginPath(); g.moveTo(x(i), y(ch.h[i])); g.lineTo(x(i), y(ch.l[i])); g.stroke();
     const y1 = y(Math.max(o, c)), y2 = y(Math.min(o, c)); g.fillRect(x(i) - bw / 2, y1, bw, Math.max(1, y2 - y1));
   });
   // 이동평균
   if (S.show.ma){
-    [['ma5', '#f7e463'], ['ma20', '#4fc1c6'], ['ma60', '#b18cff'], ['ma100', '#eef1ff']].forEach(([k, col]) => {
+    [['ma5', '#e0a800'], ['ma20', '#4fc1c6'], ['ma60', '#b18cff'], ['ma100', '#0b1433']].forEach(([k, col]) => {
       g.beginPath(); let st = false; g.strokeStyle = col; g.lineWidth = 1.4;
       idx.forEach(i => { const v = I[k][i]; if (v == null) return; st ? g.lineTo(x(i), y(v)) : (g.moveTo(x(i), y(v)), st = true); });
       g.stroke();
@@ -588,7 +596,7 @@ function drawBig(s, ch, a, b){
   }
   // 기준선 (일봉만)
   if (S.show.lv && S.int === 'd'){
-    [[L.target1, '#f7e463', '목표'], [L.entry1, '#4fc1c6', '진입'], [L.stop, '#6f8cff', '손절']].forEach(([v, col, t]) => {
+    [[L.target1, '#f7e463', '목표'], [L.entry1, '#4fc1c6', '진입'], [L.stop, '#9fb0ff', '손절']].forEach(([v, col, t]) => {
       const yy = y(v); if (yy < top || yy > mainB) return;
       g.setLineDash([5, 4]); g.strokeStyle = col; g.beginPath(); g.moveTo(padL, yy); g.lineTo(W - padR, yy); g.stroke(); g.setLineDash([]);
       g.fillStyle = col; g.fillRect(W - padR + 2, yy - 10, padR - 4, 20); g.fillStyle = '#0b1433'; g.font = '700 11px Red Hat Text, Pretendard, sans-serif';
@@ -600,24 +608,24 @@ function drawBig(s, ch, a, b){
     g.font = '700 11px Red Hat Text, Pretendard, sans-serif'; g.textAlign = 'center';
     idx.forEach(i => { const sg = I.sig[i]; if (!sg) return;
       const yy = sg > 0 ? y(ch.l[i]) + 14 : y(ch.h[i]) - 14;
-      g.fillStyle = sg > 0 ? '#ff5a3c' : '#6f8cff'; g.beginPath(); g.arc(x(i), yy, 9, 0, 7); g.fill();
+      g.fillStyle = sg > 0 ? '#e8452c' : '#3b5bdb'; g.beginPath(); g.arc(x(i), yy, 9, 0, 7); g.fill();
       g.fillStyle = '#fff'; g.fillText(sg > 0 ? '매' : '도', x(i), yy + 1); });
     g.textAlign = 'start';
   }
   // 현재가 라벨
   const lc = ch.c[b - 1], ly = y(lc);
-  g.fillStyle = '#fff'; g.fillRect(W - padR + 2, ly - 10, padR - 4, 20); g.fillStyle = '#0b1433'; g.font = '800 12px Red Hat Display, sans-serif';
+  g.fillStyle = '#0b1433'; g.fillRect(W - padR + 2, ly - 10, padR - 4, 20); g.fillStyle = '#fff'; g.font = '800 12px Red Hat Display, sans-serif';
   g.fillText(short(lc, s.currency), W - padR + 6, ly);
   // RSI
   const rt = mainB + 22, rb = H - 6, ry = v => rt + (100 - v) / 100 * (rb - rt);
-  g.fillStyle = 'rgba(154,166,214,.08)'; g.fillRect(padL, ry(70), W - padL - padR, ry(30) - ry(70));
-  g.fillStyle = '#9aa6d6'; g.font = '12px Red Hat Text, Pretendard, sans-serif';
+  g.fillStyle = 'rgba(11,20,51,.05)'; g.fillRect(padL, ry(70), W - padL - padR, ry(30) - ry(70));
+  g.fillStyle = '#6b7493'; g.font = '12px Red Hat Text, Pretendard, sans-serif';
   const rl = I.rsi[b - 1]; g.fillText('RSI(14) ' + (rl == null ? '–' : rl.toFixed(1)), padL + 6, rt + 9);
   [70, 30].forEach(v => g.fillText(v, W - padR + 6, ry(v)));
-  g.beginPath(); let st = false; g.strokeStyle = '#f7e463'; g.lineWidth = 1.3;
+  g.beginPath(); let st = false; g.strokeStyle = '#d9822b'; g.lineWidth = 1.3;
   idx.forEach(i => { const v = I.rsi[i]; if (v == null) return; st ? g.lineTo(x(i), ry(v)) : (g.moveTo(x(i), ry(v)), st = true); }); g.stroke();
   // 날짜축
-  g.fillStyle = '#9aa6d6'; g.textAlign = 'center';
+  g.fillStyle = '#6b7493'; g.textAlign = 'center';
   [0, .5, 1].forEach(f => { const i = Math.min(b - 1, a + Math.round(f * (b - a - 1))); g.fillText(fmtT(ch.t[i], ch.intraday).slice(ch.intraday ? 0 : 2), Math.max(40, Math.min(W - padR - 40, x(i))), mainB + 10); });
   g.textAlign = 'start';
   BIG = {ch, a, b, x, cw, padL, W, H, s};
@@ -667,7 +675,7 @@ function renderMacro(){
   $('idx').innerHTML = (M.indices || []).map(x => `<div><span>${esc(x.name)} · ${x.market}</span><b class="num">${Number(x.close).toLocaleString('ko-KR', {maximumFractionDigits:2})}</b><span class="${sgnCls(x.chg)}">${arrow(x.chg)} ${Math.abs(x.chg).toFixed(2)} (${pct(x.chg_pct, 2)})</span></div>`).join('');
   $('m-time').textContent = M.updated_at || S.snap.updated_at + ' KST';
   $('m-badge').textContent = D.badge || '–';
-  $('m-badge').style.color = D.escape_stage >= 3 ? 'var(--bad)' : D.escape_stage >= 1 ? 'var(--c3)' : 'var(--good)';
+  $('m-badge').style.color = D.escape_stage >= 3 ? 'var(--bad)' : D.escape_stage >= 1 ? 'var(--warn)' : 'var(--good)';
   $('m-env').textContent = '지수 환경 ' + (D.env_score ?? '–') + '/100';
   const tile = (name, o, val, sub) => o ? `<div class="${o.tone || ''}"><span>${name} · ${esc(o.label || '')}</span><b class="num">${val}</b><small class="${sgnCls(o.chg)}">${pct(o.chg_pct, 2)}</small> <small class="dim">${esc(sub || '')}</small></div>` : '';
   $('mac').innerHTML = tile('VIX', D.vix, D.vix?.close, '18 미만 안정 · 22 이상 경계')
@@ -686,15 +694,15 @@ function renderMacro(){
   $('mkts').innerHTML = keys.map(k => `<button type="button" data-m="${k}" aria-pressed="${k === S.fgm}">${names[k]}</button>`).join('');
   const F = M.fng?.[S.fgm]; if (!F) return;
   $('fg-date').textContent = F.date;
-  $('fg-score').textContent = F.score; $('fg-score').style.color = scaleColor(F.score);
+  $('fg-score').textContent = F.score; $('fg-score').style.color = scaleText(F.score);
   $('fg-lab').innerHTML = `<b style="font:800 20px var(--hd)">${esc(F.label)}</b><div class="dim" style="font-size:13px">${names[S.fgm]} 일봉 6요소</div>`;
   const ang = Math.PI * (1 - F.score / 100), cx = 75, cy = 80, R = 62;
   const arc = (p0, p1, col) => { const a0 = Math.PI * (1 - p0), a1 = Math.PI * (1 - p1);
     return `<path d="M${cx + R * Math.cos(a0)} ${cy - R * Math.sin(a0)} A${R} ${R} 0 0 1 ${cx + R * Math.cos(a1)} ${cy - R * Math.sin(a1)}" stroke="${col}" stroke-width="14" fill="none"/>`; };
   $('fg-arc').innerHTML = arc(0, .25, SCALE[0]) + arc(.25, .45, SCALE[1]) + arc(.45, .55, '#9aa6d6') + arc(.55, .75, SCALE[2]) + arc(.75, 1, SCALE[3])
-    + `<line x1="${cx}" y1="${cy}" x2="${cx + (R - 4) * Math.cos(ang)}" y2="${cy - (R - 4) * Math.sin(ang)}" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="6" fill="#fff"/>`;
+    + `<line x1="${cx}" y1="${cy}" x2="${cx + (R - 4) * Math.cos(ang)}" y2="${cy - (R - 4) * Math.sin(ang)}" stroke="#0b1433" stroke-width="4" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="6" fill="#0b1433"/>`;
   $('fg-hist').innerHTML = [['전일', F.prev], ['1주 전', F.week], ['1개월 전', F.month], ['1년 전', F.year]]
-    .map(([a, v]) => `<div>${a}<b style="color:${v == null ? 'inherit' : scaleColor(v)}">${v ?? '–'}</b></div>`).join('');
+    .map(([a, v]) => `<div>${a}<b style="color:${v == null ? 'inherit' : scaleText(v)}">${v ?? '–'}</b></div>`).join('');
   const fl = {momentum:'지수 모멘텀', volatility:'하락 변동성(낮을수록 탐욕)', rsi:'RSI', high52:'52주 범위 위치', short:'단기 추세', long:'장기 추세'};
   $('fg-fac').innerHTML = Object.keys(fl).map(k => `<div><div class="lab"><span>${fl[k]}</span><b>${F.factors[k]}</b></div><div class="bar"><span class="pin" style="left:${F.factors[k]}%;top:-3px;height:14px"></span></div></div>`).join('');
   drawSpark(F.spark);
@@ -705,14 +713,14 @@ $('mkts').addEventListener('click', e => { const b = e.target.closest('[data-m]'
 function drawSpark(xs){
   const [g, W, H] = setup($('spark')); if (!xs?.length) return;
   const x = i => i / (xs.length - 1) * W, y = v => 4 + (100 - v) / 100 * (H - 8);
-  [25, 50, 75].forEach(v => { g.strokeStyle = 'rgba(154,166,214,.15)'; g.beginPath(); g.moveTo(0, y(v)); g.lineTo(W, y(v)); g.stroke(); });
+  [25, 50, 75].forEach(v => { g.strokeStyle = 'rgba(11,20,51,.08)'; g.beginPath(); g.moveTo(0, y(v)); g.lineTo(W, y(v)); g.stroke(); });
   for (let i = 1; i < xs.length; i++){ g.strokeStyle = scaleColor(xs[i]); g.lineWidth = 2.2; g.beginPath(); g.moveTo(x(i - 1), y(xs[i - 1])); g.lineTo(x(i), y(xs[i])); g.stroke(); }
 }
 
 /* ---------- 스코어 ---------- */
 function renderScore(){
   const s = cur(), C = s.scorecard, L = s.levels, q = s.quote;
-  $('sc-total').textContent = C.total; $('sc-total').style.color = scaleColor(C.total);
+  $('sc-total').textContent = C.total; $('sc-total').style.color = scaleText(C.total);
   $('sc-head').textContent = C.major === '엇갈림' ? '의견 엇갈림 · 관망' : `${C.consensus}% 합의 · ${C.major}`;
   $('sc-sub').textContent = C.major === '엇갈림' ? `${s.name} · 관점이 둘로 갈림 · 기준 ${q.date}` : `${s.name} · 4개 관점 중 '${C.major}' ${Math.round(C.consensus / 25)}개 · 기준 ${q.date}`;
   $('views').innerHTML = C.views.map(v => `<div class="vw"><span>${esc(v.name)}</span><div class="track"><i style="width:${v.score}%;background:${scaleColor(v.score)}"></i></div><b>${v.score} ${esc(v.stance)}</b></div>`).join('');
