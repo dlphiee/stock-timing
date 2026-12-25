@@ -158,35 +158,45 @@ nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0}
 </section>
 
 <style>
-.ctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:12px;font-size:14px}
-.seg{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
-.seg .k{color:var(--dim);margin-right:4px}
-.seg button{height:40px;padding:0 12px}
-.seg button[aria-pressed=true]{background:var(--ink);color:#fff;font-weight:700}
-.chartbox{position:relative;background:var(--panel);border-radius:18px;padding:10px}
-#big{width:100%;height:min(62vh,520px);display:block;touch-action:pan-y;cursor:crosshair}
+.chartcard{background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px}
+.ctl{display:grid;gap:10px;margin-bottom:16px}
+.seg{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.seg .k{color:var(--dim);font-weight:700;font-size:15px;width:40px}
+.seg button{height:44px;padding:0 18px;border-radius:999px;background:var(--panel);color:var(--dim);font-weight:700;font-size:15px}
+.seg button[aria-pressed=true]{background:#111;color:#fff}
+.chartbox{position:relative;background:var(--panel);border-radius:16px;padding:8px 6px 4px}
+#big{width:100%;height:min(56vh,460px);display:block;touch-action:pan-y;cursor:crosshair}
+.rsibox{background:var(--panel);border-radius:16px;margin-top:12px;padding:6px 6px 4px}
+#rsi{width:100%;height:150px;display:block}
 #tip{position:absolute;pointer-events:none;background:rgba(255,255,255,.97);box-shadow:0 6px 20px rgba(11,20,51,.12);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;line-height:1.5;display:none;white-space:nowrap}
-.nav2{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--dim)}
-.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;margin-top:8px;color:var(--dim)}
-.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.nav2{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px;font-size:15px;color:var(--dim)}
+.nav2 .seg button{border-radius:14px;color:var(--ink);min-width:58px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:15px;margin-top:14px;color:var(--dim);align-items:center}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.legend i.sq{width:12px;height:12px;border-radius:3px}
+.legend .hint{font-size:13px}
 .sig{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
-.sig div{background:var(--panel2);border-radius:12px;padding:10px 12px;font-size:14px}
+.sig div{background:var(--panel);border-radius:12px;padding:10px 12px;font-size:14px}
 .sig b{font-family:var(--hd)}
+.sigcard{background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px;margin-top:16px}
 </style>
 <section class="view" id="v-chart" aria-label="차트">
-  <div class="ctl">
-    <div class="seg" id="f-int"><button data-v="d" aria-pressed="true">일봉</button><button data-v="w">주봉</button><button data-v="m">월봉</button><button data-v="i">30분봉</button></div>
-    <div class="seg" id="f-rng"><span class="k">기간</span><button data-v="60">60봉</button><button data-v="120" aria-pressed="true">120봉</button><button data-v="250">250봉</button><button data-v="0">전체</button></div>
-    <div class="seg" id="f-show"><span class="k">표시</span><button data-v="ma" aria-pressed="true">이동평균</button><button data-v="bb" aria-pressed="true">볼린저</button><button data-v="sig" aria-pressed="true">신호</button><button data-v="lv" aria-pressed="true">기준선</button><button data-v="log">로그</button></div>
+  <div class="chartcard">
+    <div class="ctl">
+      <div class="seg" id="f-int"><button data-v="d" aria-pressed="true">일봉</button><button data-v="w">주봉</button><button data-v="m">월봉</button><button data-v="i">분봉</button></div>
+      <div class="seg" id="f-rng"><span class="k">기간</span><button data-v="60">60봉</button><button data-v="120" aria-pressed="true">120봉</button><button data-v="250">250봉</button><button data-v="0">전체</button></div>
+      <div class="seg" id="f-show"><span class="k">표시</span><button data-v="ma" aria-pressed="true">이동평균</button><button data-v="bb" aria-pressed="true">볼린저</button><button data-v="sig" aria-pressed="true">신호</button><button data-v="lv" aria-pressed="true">기준선</button><button data-v="log">로그</button></div>
+    </div>
+    <div class="chartbox"><canvas id="big" aria-label="캔들 차트"></canvas><div id="tip"></div></div>
+    <div class="rsibox"><canvas id="rsi" aria-label="RSI 14"></canvas></div>
+    <div class="nav2">
+      <div class="seg"><button id="past">◀ 과거</button><button id="recent">최근 ▶</button><button id="zin" aria-label="확대">+</button><button id="zout" aria-label="축소">−</button></div>
+      <span id="range-lab"></span>
+    </div>
+    <div class="legend"><span><i style="background:#f0a030"></i>MA5</span><span><i style="background:#3bb4c9"></i>MA20</span><span><i style="background:#7b5cf0"></i>MA60</span><span><i style="background:#9aa3b5"></i>MA100</span><span style="color:var(--up)"><i class="sq" style="background:var(--up)"></i>상승</span><span style="color:var(--down)"><i class="sq" style="background:var(--down)"></i>하락</span><span class="hint">드래그로 이동 · 휠로 확대</span></div>
   </div>
-  <div class="chartbox"><canvas id="big"></canvas><div id="tip"></div></div>
-  <div class="nav2">
-    <div class="seg"><button id="past">◀ 과거</button><button id="recent">최근 ▶</button><button id="zin" aria-label="확대">＋</button><button id="zout" aria-label="축소">－</button></div>
-    <span id="range-lab"></span>
-  </div>
-  <div class="legend"><span><i style="background:#e0a800"></i>MA5</span><span><i style="background:#4fc1c6"></i>MA20</span><span><i style="background:#b18cff"></i>MA60</span><span><i style="background:#0b1433"></i>MA100</span><span><i style="background:var(--up)"></i>상승</span><span><i style="background:var(--down)"></i>하락</span><span>드래그로 이동 · 휠로 확대</span></div>
-  <div class="card" style="margin-top:14px">
-    <div class="sec-h"><h2>최근 타점 신호</h2><span>일봉 · 4조건 중 3개 이상 처음 충족한 날</span></div>
+  <div class="sigcard">
+    <div class="sec-h"><h2>최근 타점 신호</h2><span>Yahoo Finance 일봉 · GitHub Pages 정적 스냅샷</span></div>
     <div class="sig" id="sig"></div>
   </div>
 </section>
@@ -539,6 +549,7 @@ function renderChart(){
   const n = ch.c.length;
   let span = S.rng ? Math.min(S.rng, n) : n;
   if (S.end == null || S.end > n) S.end = n;
+  if (!ch._sig) ch._sig = true;
   S.end = Math.max(Math.min(span, n), S.end);
   const a = Math.max(0, S.end - span), b = S.end;
   drawBig(s, ch, a, b);
@@ -554,81 +565,91 @@ function fmtT(t, intraday){
 }
 function drawBig(s, ch, a, b){
   const cv = $('big'), [g, W, H] = setup(cv), I = ch._ind, L = s.levels;
-  const padR = 64, padL = 8, rsiH = Math.max(70, H * .2), mainB = H - rsiH - 26, top = 10;
+  const padL = 10, top = 14, bot = H - 30;
+  g.font = '800 14px "Red Hat Text", Pretendard, sans-serif';
+  const tagTexts = (S.show.lv && S.int === 'd' ? [['익절', L.target1], ['지지', L.entry1], ['손절', L.stop]] : []).map(([t, v]) => `${t} ${short(v, s.currency)}`).concat([short(ch.c[b - 1], s.currency)]);
+  const padR = Math.max(72, Math.ceil(Math.max(...tagTexts.map(t => g.measureText(t).width))) + 18);
   const idx = []; for (let i = a; i < b; i++) idx.push(i);
   let hi = -Infinity, lo = Infinity;
   idx.forEach(i => { hi = Math.max(hi, ch.h[i]); lo = Math.min(lo, ch.l[i]);
     if (S.show.bb && I.up[i] != null){ hi = Math.max(hi, I.up[i]); lo = Math.min(lo, I.dn[i]); } });
-  if (S.show.lv && S.int === 'd'){ [L.target1, L.stop].forEach(v => { if (v < hi * 1.15 && v > lo * .85){ hi = Math.max(hi, v); lo = Math.min(lo, v); } }); }
+  const lvs = S.show.lv && S.int === 'd' ? [[L.target1, '#d9822b', '익절'], [L.entry1, '#3f9d5f', '지지'], [L.stop, '#e8452c', '손절']] : [];
+  lvs.forEach(([v]) => { if (v < hi * 1.12 && v > lo * .88){ hi = Math.max(hi, v); lo = Math.min(lo, v); } });
   const lg = S.show.log && lo > 0, T = v => lg ? Math.log(v) : v;
-  const H0 = T(hi), L0 = T(lo), m = (H0 - L0) * .05;
-  const y = v => top + (H0 + m - T(v)) / ((H0 - L0) + 2 * m || 1) * (mainB - top);
+  const H0 = T(hi), L0 = T(lo), m = (H0 - L0) * .04;
+  const y = v => top + (H0 + m - T(v)) / ((H0 - L0) + 2 * m || 1) * (bot - top);
   const cw = (W - padL - padR) / (b - a), x = i => padL + (i - a + .5) * cw;
-  // 격자와 가격축
-  g.font = '12px Red Hat Text, Pretendard, sans-serif'; g.textBaseline = 'middle';
+  const F = '"Red Hat Text", Pretendard, sans-serif';
+  // 격자 5줄 + 가격축
+  g.font = `14px ${F}`; g.textBaseline = 'middle';
+  const dec = s.currency === 'USD' ? 1 : 0;
   for (let k = 0; k <= 4; k++){
-    const v = lg ? Math.exp(L0 + (H0 - L0) * k / 4) : lo + (hi - lo) * k / 4, yy = y(v);
-    g.strokeStyle = 'rgba(11,20,51,.08)'; g.beginPath(); g.moveTo(padL, yy); g.lineTo(W - padR, yy); g.stroke();
-    g.fillStyle = '#6b7493'; g.fillText(short(v, s.currency), W - padR + 6, yy);
+    const v = lg ? Math.exp(L0 - m + (H0 - L0 + 2 * m) * k / 4) : lo - (hi - lo) * .04 + (hi - lo) * 1.08 * k / 4, yy = y(v);
+    g.strokeStyle = 'rgba(11,20,51,.10)'; g.lineWidth = 1; g.beginPath(); g.moveTo(padL, yy); g.lineTo(W - padR, yy); g.stroke();
+    g.fillStyle = '#4b5470'; g.fillText(v.toLocaleString('en-US', {minimumFractionDigits:dec, maximumFractionDigits:dec}), W - padR + 8, yy);
   }
-  // 볼린저 밴드
+  // 볼린저 밴드 (회색 면)
   if (S.show.bb){
     g.beginPath(); let st = false;
     idx.forEach(i => { if (I.up[i] == null) return; st ? g.lineTo(x(i), y(I.up[i])) : (g.moveTo(x(i), y(I.up[i])), st = true); });
     for (let k = idx.length - 1; k >= 0; k--){ const i = idx[k]; if (I.dn[i] != null) g.lineTo(x(i), y(I.dn[i])); }
-    g.closePath(); g.fillStyle = 'rgba(79,193,198,.09)'; g.fill();
+    g.closePath(); g.fillStyle = 'rgba(11,20,51,.06)'; g.fill();
   }
+  // 기준선
+  lvs.forEach(([v, col]) => { const yy = y(v); if (yy < top || yy > bot) return;
+    g.setLineDash([6, 5]); g.strokeStyle = col; g.lineWidth = 1.4; g.beginPath(); g.moveTo(padL, yy); g.lineTo(W - padR, yy); g.stroke(); g.setLineDash([]); });
   // 캔들
-  const bw = Math.max(1, Math.min(12, cw * .66));
+  const bw = Math.max(1, Math.min(14, cw * .62));
   idx.forEach(i => {
-    const o = ch.o[i], c = ch.c[i], col = c >= o ? '#e8452c' : '#3b5bdb';
+    const o = ch.o[i], c = ch.c[i], col = c >= o ? '#e0463a' : '#2f5fe0';
     g.strokeStyle = col; g.fillStyle = col; g.lineWidth = 1;
     g.beginPath(); g.moveTo(x(i), y(ch.h[i])); g.lineTo(x(i), y(ch.l[i])); g.stroke();
-    const y1 = y(Math.max(o, c)), y2 = y(Math.min(o, c)); g.fillRect(x(i) - bw / 2, y1, bw, Math.max(1, y2 - y1));
+    const y1 = y(Math.max(o, c)), y2 = y(Math.min(o, c)); g.fillRect(x(i) - bw / 2, y1, bw, Math.max(1.5, y2 - y1));
   });
-  // 이동평균
+  // 이동평균 (MA100은 회색 점선)
   if (S.show.ma){
-    [['ma5', '#e0a800'], ['ma20', '#4fc1c6'], ['ma60', '#b18cff'], ['ma100', '#0b1433']].forEach(([k, col]) => {
-      g.beginPath(); let st = false; g.strokeStyle = col; g.lineWidth = 1.4;
+    [['ma100', '#9aa3b5', true], ['ma60', '#7b5cf0'], ['ma20', '#3bb4c9'], ['ma5', '#f0a030']].forEach(([k, col, dash]) => {
+      g.beginPath(); let st = false; g.strokeStyle = col; g.lineWidth = 2; g.setLineDash(dash ? [5, 4] : []);
       idx.forEach(i => { const v = I[k][i]; if (v == null) return; st ? g.lineTo(x(i), y(v)) : (g.moveTo(x(i), y(v)), st = true); });
-      g.stroke();
+      g.stroke(); g.setLineDash([]);
     });
   }
-  // 기준선 (일봉만)
-  if (S.show.lv && S.int === 'd'){
-    [[L.target1, '#f7e463', '목표'], [L.entry1, '#4fc1c6', '진입'], [L.stop, '#9fb0ff', '손절']].forEach(([v, col, t]) => {
-      const yy = y(v); if (yy < top || yy > mainB) return;
-      g.setLineDash([5, 4]); g.strokeStyle = col; g.beginPath(); g.moveTo(padL, yy); g.lineTo(W - padR, yy); g.stroke(); g.setLineDash([]);
-      g.fillStyle = col; g.fillRect(W - padR + 2, yy - 10, padR - 4, 20); g.fillStyle = '#0b1433'; g.font = '700 11px Red Hat Text, Pretendard, sans-serif';
-      g.fillText(t + ' ' + short(v, s.currency), W - padR + 5, yy);
-    });
-  }
-  // 신호 화살표
+  // 신호 알약 라벨
+  const pill = (cx, cy, text, col) => {
+    g.font = `700 13px ${F}`; const w = g.measureText(text).width + 22, h = 24, rx = cx - w / 2, ry = cy - h / 2;
+    g.fillStyle = col; g.beginPath(); g.roundRect ? g.roundRect(rx, ry, w, h, 7) : g.rect(rx, ry, w, h); g.fill();
+    g.fillStyle = '#fff'; g.textAlign = 'center'; g.fillText(text, cx, cy + 1); g.textAlign = 'start';
+  };
   if (S.show.sig){
-    g.font = '700 11px Red Hat Text, Pretendard, sans-serif'; g.textAlign = 'center';
     idx.forEach(i => { const sg = I.sig[i]; if (!sg) return;
-      const yy = sg > 0 ? y(ch.l[i]) + 14 : y(ch.h[i]) - 14;
-      g.fillStyle = sg > 0 ? '#e8452c' : '#3b5bdb'; g.beginPath(); g.arc(x(i), yy, 9, 0, 7); g.fill();
-      g.fillStyle = '#fff'; g.fillText(sg > 0 ? '매' : '도', x(i), yy + 1); });
-    g.textAlign = 'start';
+      if (sg > 0) pill(x(i), Math.min(bot - 14, y(ch.l[i]) + 20), '매수', '#3f9d5f');
+      else pill(x(i), Math.max(top + 14, y(ch.h[i]) - 20), '매도', '#d9822b'); });
   }
-  // 현재가 라벨
-  const lc = ch.c[b - 1], ly = y(lc);
-  g.fillStyle = '#0b1433'; g.fillRect(W - padR + 2, ly - 10, padR - 4, 20); g.fillStyle = '#fff'; g.font = '800 12px Red Hat Display, sans-serif';
-  g.fillText(short(lc, s.currency), W - padR + 6, ly);
-  // RSI
-  const rt = mainB + 22, rb = H - 6, ry = v => rt + (100 - v) / 100 * (rb - rt);
-  g.fillStyle = 'rgba(11,20,51,.05)'; g.fillRect(padL, ry(70), W - padL - padR, ry(30) - ry(70));
-  g.fillStyle = '#6b7493'; g.font = '12px Red Hat Text, Pretendard, sans-serif';
-  const rl = I.rsi[b - 1]; g.fillText('RSI(14) ' + (rl == null ? '–' : rl.toFixed(1)), padL + 6, rt + 9);
-  [70, 30].forEach(v => g.fillText(v, W - padR + 6, ry(v)));
-  g.beginPath(); let st = false; g.strokeStyle = '#d9822b'; g.lineWidth = 1.3;
-  idx.forEach(i => { const v = I.rsi[i]; if (v == null) return; st ? g.lineTo(x(i), ry(v)) : (g.moveTo(x(i), ry(v)), st = true); }); g.stroke();
+  // 오른쪽 태그 (기준선 + 현재가)
+  const tag = (v, text, col, fg = '#fff') => { const yy = y(v); if (yy < top - 2 || yy > bot + 2) return;
+    g.fillStyle = col; g.fillRect(W - padR + 2, yy - 14, padR - 4, 28);
+    g.fillStyle = fg; g.font = `800 14px ${F}`; g.fillText(text, W - padR + 8, yy + 1); };
+  lvs.forEach(([v, col, t]) => tag(v, `${t} ${short(v, s.currency)}`, col));
+  tag(ch.c[b - 1], short(ch.c[b - 1], s.currency), '#111');
   // 날짜축
-  g.fillStyle = '#6b7493'; g.textAlign = 'center';
-  [0, .5, 1].forEach(f => { const i = Math.min(b - 1, a + Math.round(f * (b - a - 1))); g.fillText(fmtT(ch.t[i], ch.intraday).slice(ch.intraday ? 0 : 2), Math.max(40, Math.min(W - padR - 40, x(i))), mainB + 10); });
+  g.fillStyle = '#4b5470'; g.font = `14px ${F}`;
+  [[0, 'start'], [.5, 'center'], [1, 'end']].forEach(([f, al]) => { const i = Math.min(b - 1, a + Math.round(f * (b - a - 1)));
+    g.textAlign = al; g.fillText(fmtT(ch.t[i], ch.intraday), al === 'start' ? padL : al === 'end' ? W - padR : x(i), H - 12); });
   g.textAlign = 'start';
   BIG = {ch, a, b, x, cw, padL, W, H, s};
+  drawRSI(ch, I, a, b, padL, padR);
+}
+function drawRSI(ch, I, a, b, padL, padR){
+  const [g, W, H] = setup($('rsi')), F = '"Red Hat Text", Pretendard, sans-serif';
+  const top = 34, bot = H - 10, ry = v => top + (100 - v) / 100 * (bot - top), cw = (W - padL - padR) / (b - a), x = i => padL + (i - a + .5) * cw;
+  const rl = I.rsi[b - 1];
+  g.fillStyle = '#4b5470'; g.font = `700 15px ${F}`; g.textBaseline = 'middle'; g.fillText('RSI(14) ' + (rl == null ? '–' : rl.toFixed(1)), padL + 10, 16);
+  [[70, 'rgba(224,70,58,.45)'], [30, 'rgba(47,95,224,.45)']].forEach(([v, col]) => {
+    g.setLineDash([4, 4]); g.strokeStyle = col; g.lineWidth = 1.2; g.beginPath(); g.moveTo(padL, ry(v)); g.lineTo(W - padR, ry(v)); g.stroke(); g.setLineDash([]);
+    g.fillStyle = '#4b5470'; g.font = `14px ${F}`; g.fillText(v, W - padR + 8, ry(v)); });
+  g.beginPath(); let st = false; g.strokeStyle = '#f0a030'; g.lineWidth = 2;
+  for (let i = a; i < b; i++){ const v = I.rsi[i]; if (v == null) continue; st ? g.lineTo(x(i), ry(v)) : (g.moveTo(x(i), ry(v)), st = true); }
+  g.stroke();
 }
 function short(v, ccy){
   if (ccy === 'USD') return v >= 1000 ? v.toFixed(0) : v.toFixed(2);
