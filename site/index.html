@@ -621,7 +621,9 @@ function drawBig(s, ch, a, b){
     g.fillStyle = '#fff'; g.textAlign = 'center'; g.fillText(text, cx, cy + 1); g.textAlign = 'start';
   };
   if (S.show.sig){
+    const last = {};
     idx.forEach(i => { const sg = I.sig[i]; if (!sg) return;
+      if (last[sg] != null && x(i) - last[sg] < 52) return; last[sg] = x(i);
       if (sg > 0) pill(x(i), Math.min(bot - 14, y(ch.l[i]) + 20), '매수', '#3f9d5f');
       else pill(x(i), Math.max(top + 14, y(ch.h[i]) - 20), '매도', '#d9822b'); });
   }
